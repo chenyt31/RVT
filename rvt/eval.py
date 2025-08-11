@@ -316,6 +316,16 @@ def eval(
             except Exception as e:
                 eval_env.shutdown()
                 print(e)
+                # writer csv first
+                with open(os.path.join(log_dir, csv_file), "a") as csv_fp:
+                    fieldnames = ["task", "success rate", "length", "total_transitions"]
+                    csv_writer = csv.DictWriter(csv_fp, fieldnames=fieldnames)
+                    task_name = tasks[task_id]
+                    csv_results = {"task": task_name}
+                    csv_results["success rate"] = False
+                    csv_results["length"] = ""
+                    csv_results["total_transitions"] = ""
+                    csv_writer.writerow(csv_results)
                 continue
 
             for transition in episode_rollout:
