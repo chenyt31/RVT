@@ -1,14 +1,15 @@
 #!/bin/bash
 
 # === Default ===
-DEMO_PATH_ROOT="/data1/cyt/HiMan_data/test_atomic"
+DEMO_PATH_ROOT="/inspire/hdd/project/robot-reasoning/cengxianchao-240108110052/yangtao/HiMan_data/test_atomic"
 TF_CPP_MIN_LOG_LEVEL=3
 
 # === Usage Function ===
 usage() {
   echo "Usage: bash eval_atomic.sh --epoch <epoch> --model_folder <path> \
   --visualize_bbox <True|False> --lang_type <type> --agent_type <type> \
-  --device <device> --port <port> --high_level_mode <mode> --high_level_cfg_path <path>"
+  --device <device> --port <port> --high_level_mode <mode> --high_level_cfg_path <path>\
+  --log_name <log_name>"
   exit 1
 }
 
@@ -24,6 +25,7 @@ while [[ "$#" -gt 0 ]]; do
         --port) port="$2"; shift ;;
         --high_level_mode) high_level_mode="$2"; shift ;;
         --high_level_cfg_path) high_level_cfg_path="$2"; shift ;;
+        --log_name) log_name="$2"; shift ;;
         *) echo "Unknown parameter passed: $1"; usage ;;
     esac
     shift
@@ -65,8 +67,8 @@ for root_task in "${root_tasks[@]}"; do
             --model-folder "$model_folder"
             --eval-datafolder "$DEMO_PATH_ROOT"
             --tasks "$task_name"
-            --eval-episodes 1
-            --log-name "epoch_${epoch}"
+            --eval-episodes 10
+            --log-name "$log_name"
             --device "$device"
             --headless
             --model-name "model_${epoch}.pth"

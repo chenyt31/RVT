@@ -28,7 +28,7 @@ if [[ -z "$epoch" || -z "$model_folder" || -z "$visualize_bbox" || -z "$lang_typ
 fi
 
 # === Env Settings ===
-DEMO_PATH_ROOT="/data1/cyt/HiMan_data/test_compositional"
+DEMO_PATH_ROOT="/inspire/hdd/project/robot-reasoning/cengxianchao-240108110052/yangtao/HiMan_data/test_compositional"
 export TF_CPP_MIN_LOG_LEVEL=3
 
 # === Compositional Tasks ===

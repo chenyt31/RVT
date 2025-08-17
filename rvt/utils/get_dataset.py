@@ -58,11 +58,11 @@ def get_dataset(
 
     # load pre-trained language model
     try:
-        clip_model, _ = clip.load("RN50", device="cpu")  # CLIP-ResNet50
+        clip_model, _ = clip.load("/inspire/hdd/project/robot-reasoning/cengxianchao-240108110052/yangtao/huggingface_model/clip_rn50/RN50.pt", device="cpu")  # CLIP-ResNet50
         clip_model = clip_model.to(device)
         clip_model.eval()
         if use_t5_encoder:
-            t5_embedder = T5Embedder(from_pretrained="google/t5-v1_1-xxl", model_max_length=77, device=device, local_files_only=True)
+            t5_embedder = T5Embedder(from_pretrained="/inspire/hdd/project/robot-reasoning/cengxianchao-240108110052/yangtao/huggingface_model/t5-v1_1-xxl", model_max_length=77, device=device, local_files_only=True)
     except RuntimeError:
         print("WARNING: Setting Clip to None. Will not work if replay not on disk.")
         clip_model = None

@@ -404,7 +404,7 @@ class RVTAgent:
         )
 
     def load_clip(self):
-        self.clip_model, self.clip_preprocess = clip.load("RN50", device=self._device)
+        self.clip_model, self.clip_preprocess = clip.load("/inspire/hdd/project/robot-reasoning/cengxianchao-240108110052/yangtao/huggingface_model/clip_rn50/RN50.pt", device=self._device)
         self.clip_model.eval()
 
     def unload_clip(self):

@@ -177,6 +177,7 @@ def eval(
     agent_type='original',
     high_level_mode="oracle",
     pipeline=None,
+    log_name="tmp"
 ):
     if agent_type != 'remote':
         agent.eval()
@@ -249,7 +250,7 @@ def eval(
         csv_file = "eval_results.csv"
         if not os.path.exists(os.path.join(log_dir, csv_file)):
             with open(os.path.join(log_dir, csv_file), "w") as csv_fp:
-                fieldnames = ["task", "success rate", "length", "total_transitions"]
+                fieldnames = ["task", "success_rate"]
                 csv_writer = csv.DictWriter(csv_fp, fieldnames=fieldnames)
                 csv_writer.writeheader()
 
@@ -346,20 +347,23 @@ def eval(
         if logging:
             # writer csv first
             with open(os.path.join(log_dir, csv_file), "a") as csv_fp:
-                fieldnames = ["task", "success rate", "length", "total_transitions"]
+                fieldnames = ["task", "success_rate"]
                 csv_writer = csv.DictWriter(csv_fp, fieldnames=fieldnames)
                 csv_results = {"task": task_name}
+                total_success = 0
                 for s in summaries:
                     if s.name == "eval_envs/return":
-                        csv_results["success rate"] = s.value
-                    elif s.name == "eval_envs/length":
-                        csv_results["length"] = s.value
-                    elif s.name == "eval_envs/total_transitions":
-                        csv_results["total_transitions"] = s.value
+                        if 'True' in s.value:
+                            total_success += 1
                     if "eval" in s.name:
                         s.name = "%s/%s" % (s.name, task_name)
                     if s.name == 'errors':
-                        csv_results["success rate"] = True if 'True' in s.value else False
+                        if 'True' in s.value:
+                            total_success += 1
+                try:
+                    csv_results["success_rate"] = total_success / eval_episodes
+                except:
+                    csv_results["success_rate"] = "error"
                 csv_writer.writerow(csv_results)
         else:
             for s in summaries:
@@ -384,8 +388,8 @@ def eval(
         scores.append(task_score)
 
         if save_video:
-            video_image_folder = f"./tmp/{task_name}"
-            palette_image_folder = f"./tmp/palette_folder_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+            video_image_folder = f"./tmp/{log_name}/{task_name}"
+            palette_image_folder = f"./tmp/{log_name}/palette_folder_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
             palette_image_path=os.path.join(palette_image_folder,"palette.png")
             num_succ_video = 25
             num_fail_video = 25
@@ -532,7 +536,7 @@ def _eval(args):
                 continue
 
         if args.agent_type == 'remote':
-            agent = WebsocketClientPolicyAgent(host="114.212.189.99", port=args.port)
+            agent = WebsocketClientPolicyAgent(host="127.0.0.1", port=args.port)
             agent_eval_log_dir = os.path.join(
                 args.eval_log_dir, os.path.basename(model_path).split(".")[0]
             )
@@ -569,6 +573,8 @@ def _eval(args):
             pipeline = Pipeline(
                 mode=high_level_cfg.mode,
                 model_name=high_level_cfg.model_name,
+                base_dir=high_level_cfg.base_dir,
+                prompt_model_name=high_level_cfg.prompt_model_name,
                 ip=high_level_cfg.ip,
                 port=high_level_cfg.port,
                 device=high_level_cfg.device,
@@ -601,6 +607,7 @@ def _eval(args):
             agent_type=args.agent_type,
             high_level_mode=args.high_level_mode,
             pipeline=pipeline,
+            log_name=args.log_name
         )
         print(f"model {model_path}, scores {scores}")
         task_scores = {}

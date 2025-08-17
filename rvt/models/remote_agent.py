@@ -103,7 +103,7 @@ def load_agent(
     )
     t5_embedder = None
     if lang_type == 't5':
-        t5_embedder = T5Embedder(from_pretrained="google/t5-v1_1-xxl", model_max_length=77, device=device, local_files_only=True)
+        t5_embedder = T5Embedder(from_pretrained="/inspire/hdd/project/robot-reasoning/cengxianchao-240108110052/yangtao/huggingface_model/t5-v1_1-xxl", model_max_length=77, device=device, local_files_only=True)
 
     agent = rvt_agent.RVTAgent(
         network=rvt.to(device),
@@ -335,4 +335,4 @@ if __name__ == "__main__":
     if isinstance(agent, rvt_agent.RVTAgent):
         agent.load_clip()
 
-    WebsocketPolicyServer(agent, host="114.212.189.99", port=args.port).serve_forever()
+    WebsocketPolicyServer(agent, host="127.0.0.1", port=args.port).serve_forever()

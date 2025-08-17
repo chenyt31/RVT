@@ -213,14 +213,14 @@ class RolloutGenerator(object):
                 sub_task = self.result["sub_task"][0][0]
                 data["lang_goal"] = sub_task
                 data["lang_goal_bbox"] = 'Focus on red bounding box, ' + sub_task
-                data["lang_goal_tokens"] = tokenize([sub_task])[0].numpy()
-                data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + sub_task])[0].numpy()
+                data["lang_goal_tokens"] = tokenize([sub_task]).unsqueeze(0).numpy()
+                data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + sub_task]).unsqueeze(0).numpy()
             except:
                 print("Error in vlm inference")
                 data["lang_goal"] = "manipulate the object"
                 data["lang_goal_bbox"] = 'Focus on red bounding box, ' + "manipulate the object"
-                data["lang_goal_tokens"] = tokenize(["manipulate the object"])[0].numpy()
-                data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + "manipulate the object"])[0].numpy()
+                data["lang_goal_tokens"] = tokenize(["manipulate the object"]).unsqueeze(0).numpy()
+                data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + "manipulate the object"]).unsqueeze(0).numpy()
             print('data["lang_goal"]', data["lang_goal"])
 
         data.update({
@@ -277,14 +277,14 @@ class RolloutGenerator(object):
                     prepped_data["sub_goal_wpt"] = self.result["_3d_loc_ori"][0].cpu().numpy().astype(np.float32)
                 prepped_data["lang_goal"] = self.result["sub_task"][0][0]
                 prepped_data["lang_goal_bbox"] = 'Focus on red bounding box, ' + self.result["sub_task"][0][0]
-                prepped_data["lang_goal_tokens"] = tokenize([self.result["sub_task"][0][0]])[0].numpy()
-                prepped_data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + self.result["sub_task"][0][0]])[0].numpy()
+                prepped_data["lang_goal_tokens"] = tokenize([self.result["sub_task"][0][0]]).unsqueeze(0).numpy()
+                prepped_data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + self.result["sub_task"][0][0]]).unsqueeze(0).numpy()
             except:
                 print("Error in vlm inference")
                 prepped_data["lang_goal"] = "manipulate the object"
                 prepped_data["lang_goal_bbox"] = 'Focus on red bounding box, ' + "manipulate the object"
-                prepped_data["lang_goal_tokens"] = tokenize(["manipulate the object"])[0].numpy()
-                prepped_data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + "manipulate the object"])[0].numpy()
+                prepped_data["lang_goal_tokens"] = tokenize(["manipulate the object"]).unsqueeze(0).numpy()
+                prepped_data["lang_goal_tokens_bbox"] = tokenize(['Focus on red bounding box, ' + "manipulate the object"]).unsqueeze(0).numpy()
 
         act_result = self._run_agent(agent, agent_type, step_signal, prepped_data, eval)
         agent_obs_tp1 = {k: np.array(v) for k, v in act_result.observation_elements.items()}

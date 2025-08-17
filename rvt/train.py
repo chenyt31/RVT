@@ -11,7 +11,7 @@ import argparse
 
 from collections import defaultdict
 from contextlib import redirect_stdout
-import wandb
+# import wandb
 import torch
 import torch.multiprocessing as mp
 import torch.distributed as dist
@@ -81,12 +81,12 @@ def train(agent, dataset, training_iterations, epoch, rank=0, zoom_in=False, vis
             }
         )
         out = agent.update(**update_args)
-        if rank == 0:
-            step=epoch*training_iterations+iteration
-            wandb.log(
-                    out,
-                    step=step,
-                )
+        # if rank == 0:
+        #     step=epoch*training_iterations+iteration
+        #     wandb.log(
+        #             out,
+        #             step=step,
+        #         )
 
     if rank == 0:
         log = print_loss_log(agent)
@@ -277,9 +277,9 @@ def experiment(rank, cmd_args, devices, port):
         exp_cfg.freeze()
         tb = TensorboardManager(log_dir)
     # Initialize Logging =>> W&B
-    if dist.get_rank() == 0:
-        wandb.login(key="")
-        wandb.init(entity="978396637", project="HiMan_VL", name=os.path.dirname(log_dir))
+    # if dist.get_rank() == 0:
+    #     wandb.login(key="")
+    #     wandb.init(entity="978396637", project="HiMan_VL", name=os.path.dirname(log_dir))
 
     print("Start training ...", flush=True)
     i = start_epoch
